@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andhra National Transport | Goods Transport Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #0b3c5d;
+      --secondary: #f9a825;
+      --dark: #1f2933;
+      --light: #f4f6f8;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.7;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    nav h1 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 22px;
+    }
+
+    nav ul li a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: var(--secondary);
+    }
+
+    /* Hero */
+    .hero {
+      height: 90vh;
+      background: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7') no-repeat center/cover;
+      display: flex;
+      align-items: center;
+      position: relative;
+      color: var(--white);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-content h2 {
+      font-size: 44px;
+      margin-bottom: 15px;
+    }
+
+    .hero-content p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      background: var(--secondary);
+      color: #000;
+      padding: 12px 30px;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 55px;
+    }
+
+    .section-title h2 {
+      font-size: 34px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #555;
+    }
+
+    /* Services */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: var(--white);
+      padding: 35px 30px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card h3 {
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .card i {
+      font-size: 40px;
+      color: var(--secondary);
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    /* Why Us */
+    .why {
+      background: #e9eef3;
+    }
+
+    .why-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .why-item {
+      background: var(--white);
+      padding: 25px;
+      border-left: 5px solid var(--secondary);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+    }
+
+    .why-item i {
+      font-size: 24px;
+      color: var(--secondary);
+      margin-right: 10px;
+    }
+
+    /* Branches */
+    .branches ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+    }
+
+    .branches li {
+      background: var(--white);
+      padding: 18px;
+      text-align: center;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      font-weight: 500;
+    }
+
+    /* About */
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 18px;
+    }
+
+    /* Contact */
+    .contact {
+      background: var(--primary);
+      color: var(--white);
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: var(--white);
+    }
+
+    .contact p {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    footer {
+      background: #082f49;
+      color: #ccc;
+      text-align: center;
+      padding: 20px 0;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero-content h2 { font-size: 32px; }
+      nav ul { gap: 14px; }
+    }
+
+    /* Animations */
+    .animate {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.6s ease;
+    }
+
+    .animate.animate {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .testimonial {
+      display: none;
+      background: var(--white);
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      text-align: center;
+      margin: 0 auto;
+      max-width: 600px;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+
+    .testimonial cite {
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .testimonial-nav {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .testimonial-nav button {
+      background: var(--secondary);
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      margin: 0 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .testimonial-nav button:hover {
+      background: #e68900;
+    }
+
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .contact-form button {
+      background: var(--secondary);
+      color: #000;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    /* Stats */
+    .stats {
+      background: linear-gradient(135deg, #0b3c5d, #1e5f99);
+      color: var(--white);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-item i {
+      font-size: 50px;
+      color: var(--secondary);
+      margin-bottom: 15px;
+    }
+
+    .stat-item h3 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    /* Fleet */
+    .fleet-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .fleet-gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .fleet-gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Coverage */
+    .coverage-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .coverage-map {
+      text-align: center;
+    }
+
+    .coverage-map i {
+      font-size: 100px;
+      color: var(--secondary);
+      margin-bottom: 20px;
+    }
+
+    .coverage-list h4 {
+      margin-bottom: 15px;
+      color: var(--primary);
+    }
+
+    .coverage-list ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .coverage-list li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Improved Typography */
+    h1, h2, h3, h4 {
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    /* Enhanced Animations */
+    .animate {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .animate.animate {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Social Media */
+    .social-media {
+      margin-top: 20px;
+    }
+
+    .social-media a {
+      color: #ccc;
+      margin: 0 10px;
+      font-size: 20px;
+      transition: color 0.3s;
+    }
+
+    .social-media a:hover {
+      color: var(--secondary);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <h1>Andhra National Transport</h1>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#branches">Branches</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#coverage">Coverage</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <h2>Trusted Goods Transport Across India</h2>
+      <p>Transport Contractor & Long Supplier offering safe, reliable, and timely goods transportation services all over India.</p>
+      <a href="#contact" class="btn">Call Now</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Professional logistics solutions for businesses</p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <i class="fas fa-truck"></i>
+        <h3>Goods Transport</h3>
+        <p>Safe and secure transportation of commercial goods across India using well-maintained lorries.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-clock"></i>
+        <h3>All India Daily Services</h3>
+        <p>Daily goods movement to major cities and industrial hubs throughout the country.</p>
+      </div>
+      <div class="card">
+        <i class="fas fa-handshake"></i>
+        <h3>Contract & Long Supply</h3>
+        <p>Reliable long-term transport contracts for factories, traders, and wholesalers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="container">
+    <div class="section-title">
+      <h2>Why Choose Us</h2>
+      <p>Experience, reliability, and trust</p>
+    </div>
+    <div class="why-list">
+      <div class="why-item"><i class="fas fa-user-tie"></i>Experienced drivers & well-maintained fleet</div>
+      <div class="why-item"><i class="fas fa-shipping-fast"></i>Timely delivery of goods</div>
+      <div class="why-item"><i class="fas fa-map-marker-alt"></i>Strong regional presence in Telangana</div>
+      <div class="why-item"><i class="fas fa-star"></i>Trusted by businesses for long supply</div>
+    </div>
+  </div>
+</section>
+
+<section id="branches" class="branches">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Branches</h2>
+      <p>Connected locations for better service</p>
+    </div>
+    <ul>
+      <li>Bhainsa (Head Office)</li>
+      <li>Nizamabad</li>
+      <li>Adilabad</li>
+      <li>Dichpally</li>
+      <li>Mandoor</li>
+      <li>Nirmal</li>
+    </ul>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>About Us</h2>
+      <p>Reliable goods transport partner</p>
+    </div>
+    <div class="about">
+      <div>
+        <p><strong>Andhra National Transport</strong> is a well-established goods transport contractor and long supplier serving businesses across India. We focus on safety, reliability, and on-time delivery of commercial goods.</p>
+        <p><strong>Owner:</strong> Arif Khan</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7" alt="Goods Transport Lorries" />
+    </div>
+  </div>
+</section>
+
+<section id="stats" class="stats">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Achievements</h2>
+      <p>Numbers that speak for themselves</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <i class="fas fa-calendar-alt"></i>
+        <h3>15+</h3>
+        <p>Years of Experience</p>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-truck"></i>
+        <h3>50+</h3>
+        <p>Fleet Size</p>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-route"></i>
+        <h3>1000+</h3>
+        <p>Successful Deliveries</p>
+      </div>
+      <div class="stat-item">
+        <i class="fas fa-users"></i>
+        <h3>500+</h3>
+        <p>Happy Clients</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fleet" class="fleet">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Fleet</h2>
+      <p>Modern and well-maintained vehicles</p>
+    </div>
+    <div class="fleet-gallery">
+      <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7" alt="Truck 1">
+      <img src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b" alt="Truck 2">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64" alt="Truck 3">
+      <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96" alt="Truck 4">
+    </div>
+  </div>
+</section>
+
+<section id="coverage" class="coverage">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Coverage</h2>
+      <p>Serving major cities and regions across India</p>
+    </div>
+    <div class="coverage-content">
+      <div class="coverage-map">
+        <i class="fas fa-map-marked-alt"></i>
+        <p>Pan-India Coverage</p>
+      </div>
+      <div class="coverage-list">
+        <h4>Major Cities Served:</h4>
+        <ul>
+          <li>Mumbai</li>
+          <li>Delhi</li>
+          <li>Bangalore</li>
+          <li>Chennai</li>
+          <li>Kolkata</li>
+          <li>Hyderabad</li>
+          <li>Pune</li>
+          <li>Ahmedabad</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+      <p>For goods transport & contract enquiries</p>
+    </div>
+    <p>📞 9848761737 | 9440014157 | 7013751900 | 7032701737</p>
+    <p><i class="fas fa-envelope"></i> info@andhranationaltransport.com</p>
+    <p><i class="fas fa-map-marker-alt"></i> Bhainsa, Telangana, India</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Andhra National Transport. All Rights Reserved.</p>
+  <div class="social-media">
+    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+  </div>
+</footer>
+
+</body>
+<script src="script.js"></script>
+</html>
